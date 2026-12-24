@@ -1,171 +1,111 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reinbox Privacy Policy</title><style>body{font:17px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}a{color:#5b3fd1}code{background:#f2f0fa;padding:0 .25em;border-radius:3px}</style></head><body>
 <h1 id="reinbox-privacy-policy">Reinbox Privacy Policy</h1>
 <p>Last updated: 24 December 2026</p>
-<p>Reinbox is an open-source email client for Android and Linux.</p>
-<h2 id="short-version">Short version</h2>
-<p>Reinbox has no server, no account system, no analytics and no ads.
-Your mail goes between your device and your mail provider. The developer
-never receives your data.</p>
-<h2 id="what-reinbox-accesses">What Reinbox accesses</h2>
-<p>Reinbox asks for these Google permissions, and only uses them for the
-feature named:</p>
+<p>Reinbox is an open-source email client for Android and Linux. It runs
+on your device. It has no server of its own, no Reinbox account, no
+analytics and no ads. The developer receives none of your mail or other
+data unless you send feedback.</p>
+<h2 id="google-data-reinbox-accesses-and-why">Google data Reinbox
+accesses and why</h2>
 <ul>
-<li><strong>Gmail (<code>gmail.modify</code>)</strong>: to read, label,
-archive, send and move mail to trash. It cannot permanently delete
-mail.</li>
-<li><strong>Google Tasks (<code>tasks</code>)</strong>: to create and
-update the reminders you set on emails.</li>
-<li><strong>Google Drive app folder
-(<code>drive.appdata</code>)</strong>: to keep your settings, rules
-(which can name senders) and snoozes in a hidden folder only Reinbox can
-read, so your devices stay in sync. Reinbox cannot see your other Drive
-files.</li>
-<li><strong>Google Contacts (<code>contacts.readonly</code>,
-<code>contacts.other.readonly</code>)</strong>: to read names, email
-addresses and profile photos so a sender's picture shows next to their
-mail. Photos are cached on your device. Nothing is written back.</li>
-<li>Basic profile and email address, to identify the signed-in
-account.</li>
+<li><strong>Gmail</strong> (<code>gmail.modify</code>): to show, search,
+label, archive, send and trash your mail. Reinbox cannot permanently
+delete mail.</li>
+<li><strong>Google Tasks</strong> (<code>tasks</code>): to create and
+update your reminders.</li>
+<li><strong>Google Drive app folder</strong>
+(<code>drive.appdata</code>): to sync your settings, rules (which can
+name senders), snoozes and saved email summaries between your devices.
+Reinbox cannot see your other Drive files.</li>
+<li><strong>Google Contacts</strong> (<code>contacts.readonly</code>,
+<code>contacts.other.readonly</code>): to read names, email addresses
+and photos, to show sender pictures. Nothing is written back.</li>
+<li><strong>Basic profile and email address</strong>: to identify the
+signed-in account.</li>
 </ul>
-<h2 id="where-your-data-is-stored">Where your data is stored</h2>
+<p>Reinbox uses this data only to provide these features.</p>
+<h2 id="how-it-is-stored-and-protected">How it is stored and
+protected</h2>
 <ul>
-<li>Mail, settings and search indexes are stored in a local database on
-your device. Reinbox does not add its own encryption; it relies on your
-operating system (Android file-based encryption; on Linux the data
-folders are private to your user, and disk encryption is up to
-you).</li>
-<li>Sign-in tokens and AI keys are kept in the system secure store
-(Android Keystore, Linux keyring), never in the database, logs or
-backups.</li>
-<li>Logs stay on your device, with addresses, tokens and keys removed.
-They leave only if you choose Export logs and share them yourself.</li>
-<li>Settings export contains bundles, rules (including card recipes),
-schedules and preferences only: no mail, keys or sign-in data.</li>
+<li>Mail, settings, photos and search indexes are stored on your device.
+They are protected by your operating system; Reinbox adds no encryption
+of its own.</li>
+<li>Sign-in tokens and AI keys are kept in the system's secure key
+store.</li>
+<li>Reinbox connects to Google over encrypted connections.</li>
+<li>Logs stay on your device with addresses, tokens and keys removed.
+They leave only if you export and share them, or attach them to
+feedback.</li>
 </ul>
-<h2 id="what-leaves-your-device">What leaves your device</h2>
+<h2 id="who-receives-your-data">Who receives your data</h2>
+<p>Your data is not sold, not used for advertising, and not read by the
+developer unless you send it as feedback. It leaves your device only as
+follows:</p>
 <ul>
-<li><strong>Google</strong>: Reinbox talks directly to Google's APIs
-from your device, using the Google client ID shipped with the app.
-Advanced users can enter their own client ID.</li>
-<li><strong>Remote images</strong>: images in mail load from the
-sender's servers only for senders you have allowed.</li>
-<li><strong>Unsubscribe</strong>: when you tap it, Reinbox uses the
-unsubscribe web address or email address that the sender put in their
-mail.</li>
-<li><strong>Other mail providers</strong>: if you add an Outlook or IMAP
-account, its mail goes between your device and that provider. Outlook
-accounts also use Microsoft To Do for reminders and OneDrive for
-settings sync.</li>
-<li><strong>Company logos (Gmail, on by default, Settings &gt;
-Privacy)</strong>: for a sender whose mail passed Gmail's DMARC check
-and is on your screen, Reinbox asks your network's DNS for the logo
-record of the company's main domain and downloads its certificate from
-the address in it. Your network and that host can tell you get mail from
-the company. No cookies or account details are sent. For mail synced
-earlier, Reinbox first asks Gmail again for two headers (From and
-Authentication-Results) to repeat that check. The answer is kept on your
-device for 30 days (a failed download for a day); turning the setting
-off deletes it.</li>
-<li><strong>AI provider (optional)</strong>: see below.</li>
+<li><strong>The developer</strong>, only when you use Send feedback:
+your message, app version and device, and the picture and log if you add
+them, are emailed from your account to the support address, which shows
+your email address. The log has no addresses, subjects or mail text, but
+does name sender domains.</li>
+<li><strong>Google</strong>, to provide the features above.</li>
+<li><strong>The AI provider you choose</strong>, only if you turn AI on
+(below).</li>
+<li><strong>Senders' servers</strong>: images load only for senders you
+allow, and unsubscribing contacts the address the sender gave.</li>
+<li><strong>Company logos</strong> (Gmail, on by default): Reinbox looks
+up the logo for a sender's company domain, so your network and the
+logo's host can tell you get mail from that company. You can turn this
+off in Settings &gt; Privacy.</li>
+<li><strong>Another mail provider</strong>, if you add an Outlook or
+IMAP account, for that account.</li>
 </ul>
-<p>Google user data is not sold, not used for advertising, not used by
-us to train any model, not read by humans, and not shared with anyone
-except the AI provider you choose.</p>
-<h2 id="ai-optional-needs-your-own-key">AI (optional, needs your own
-key)</h2>
-<p>AI is off until you add your own key and turn it on. There is a
-master switch, a switch per feature and a switch per account, and every
-one starts off. You can turn AI off at any time. Only the provider you
-pick receives anything. Before mail is sent to a provider whose free
-tier may train on it, Reinbox asks you once to confirm.</p>
-<ul>
-<li>Bundle sorting sends the sender's name and address, the subject, up
-to 300 characters of the snippet and your bundle names, with code-like
-numbers masked.</li>
-<li>The optional Decision model (its own key, empty until you set it,
-used only while Bundle sorting is on) sends the same sender, subject and
-snippet, one email per request, plus your bundle names and the one-line
-descriptions you wrote for them. It returns only a probability for each
-bundle, never text.</li>
-<li>Highlight cards, only for likely candidates (travel, shipping,
-billing, events), send the sender, subject, up to 2,000 characters of
-the text and any structured data. "Fill with AI" (the email you open it
-on) and "Fix with AI" on a card rule (a recent email that rule reads)
-send up to 2,000 characters, only when you tap.</li>
-<li>Reply drafting sends up to 2,000 characters of the email, what you
-typed, any suggestion you ask it to redo and your name, only when you
-ask.</li>
-<li>Summarize (only when you tap it on an open email) sends that email's
-text (up to 16,000 characters, quoted text included; 8,000 on a second
-try if your provider refuses that), its subject and the sender's name.
-If the email is in a conversation, it sends the conversation instead,
-within the same limit: each email's text (older ones shortened or left
-out to fit, repeated quotes left out), date and sender's name, never
-drafts. A conversation that has any trashed or spam email gets no
-button. There is no button for spam, trash, mail with a risk warning,
-one-time codes, bank mail a card recipe covers (one such email blocks
-its whole conversation), or a conversation that quotes such a bank's
-address. The summary is kept only while the email is open.</li>
-<li>AI Brief sends, for up to 30 conversations at a time, the sender
-name (up to 80 characters), the subject (up to 120) and the snippet (up
-to 200). No full bodies. Unless you change it in the Brief settings,
-they come from mail that is in no bundle (company mail there included)
-and from the Updates, Finance, Purchases and Travel bundles.</li>
-<li>Attachments and recipient lists are never sent. Whole conversations
-are sent only when you tap Summarize. Spam and trash are never
-processed.</li>
-<li>One-time codes are detected on your device first, and a matching
-email's text is not sent. Bundle sorting checks only the sender, subject
-and snippet; on a match it gets just the sender's domain. This is not a
-guarantee: detection covers English and Arabic wording only.</li>
-<li>Bank mail: mail that matches one of your bank or appointment card
-rules (by sender and subject) goes to the AI only if you tap "Fill with
-AI" on it. Bundle sorting, Highlight cards, AI Brief and Summarize leave
-other mail that looks like bank mail alone for 10 minutes (Highlight
-cards, AI Brief and Summarize treat mail whose body is not stored on the
-device the same way). Reply drafting, "Fix with AI" and "Fill with AI"
-send that other bank mail as soon as you tap.</li>
-<li>Limits of the bank protection: it works from wording, sender names
-and addresses, so it is not a guarantee. A forwarded bank email can
-still reach the AI, for example when it does not show the bank's address
-(forwards made in Reinbox usually show only the name) and you tap
-Summarize. AI Brief does not check emails you sent yourself, including
-bank mail you forwarded to yourself.</li>
-<li>The AI can only pick a bundle, fill typed fields, summarize, suggest
-card rules, or write reply text. You review suggested rules and reply
-text before anything uses them. It never archives, deletes, sends or
-unsubscribes.</li>
-<li>The AI activity log (time, feature, provider, sender, subject; no
-body) stays on your device.</li>
-<li>Free tiers of some providers may use your content to train their
-models. A paid key or a local model (Ollama, LM Studio) avoids
-this.</li>
-</ul>
+<h2 id="ai-features">AI features</h2>
+<p>AI is optional and off until you add your own key and turn it on.
+Turning it on the first time switches on every AI feature; you can
+switch any of them, or AI as a whole, off at any time.</p>
+<p>When an AI feature runs, the email content it needs goes directly
+from your device to the provider you chose. This can include sender,
+subject, email or conversation text, and what you type. Some features
+run automatically on your mail, others only when you tap. Attachments,
+spam and trash are not sent.</p>
+<p>Reinbox holds back bank mail and login codes from AI where it can.
+This is not a guarantee.</p>
+<p>Before mail from a Gmail account goes to an AI provider, you confirm
+that your plan with it doesn't use your data to train models. Keeping to
+that is your responsibility. A model on your own computer or network
+needs no confirmation. For other mail accounts, Reinbox asks you before
+using a free tier it knows may train on what you send.</p>
+<p>More detail is on <a href="https://anz3e.github.io/ai/">How AI
+handles your mail</a>.</p>
 <h2 id="google-api-services-user-data-policy">Google API Services User
 Data Policy</h2>
 <p>Reinbox's use and transfer to any other app of information received
 from Google APIs will adhere to the <a
 href="https://developers.google.com/terms/api-services-user-data-policy">Google
 API Services User Data Policy</a>, including the Limited Use
-requirements.</p>
-<h2 id="retention-and-deletion">Retention and deletion</h2>
-<p>Data stays on your device until you delete it.</p>
+requirements. Reinbox does not use Google user data to develop, improve
+or train AI or machine learning models.</p>
+<h2 id="keeping-and-deleting-your-data">Keeping and deleting your
+data</h2>
+<p>Data stays until you delete it.</p>
 <ul>
-<li><strong>Sign out</strong> removes the sign-in credentials from the
-device. Mail already downloaded stays on the device until you sign in
-again or remove the account.</li>
-<li><strong>Remove account</strong> deletes that account's mail, drafts,
-queue and settings from the device.</li>
+<li><strong>Sign out</strong> removes the sign-in from the device;
+downloaded mail stays.</li>
+<li><strong>Remove account</strong> deletes that account's mail and data
+from the device, and its saved summaries from your cloud storage if the
+device is online.</li>
 <li><strong>Uninstalling</strong> on Android deletes everything local.
-On Linux, remove Reinbox's data folders as well.</li>
-<li>Neither action revokes Reinbox's access at Google, because that
-would sign you out on your other devices. To revoke access, go to
-myaccount.google.com &gt; Security &gt; Third-party access.</li>
-<li>Neither action deletes the settings in your Google Drive app folder.
-To delete them, open Google Drive &gt; Settings &gt; Manage apps &gt;
-Reinbox &gt; Delete hidden app data.</li>
+On Linux, also delete Reinbox's data folders.</li>
+<li><strong>Revoke access</strong> at myaccount.google.com &gt; Security
+&gt; Third-party access. Removing or signing out an account in Reinbox
+does not do this.</li>
+<li><strong>Synced settings and summaries</strong> in Drive: Google
+Drive &gt; Settings &gt; Manage apps &gt; Reinbox &gt; Delete hidden app
+data.</li>
+<li>Your mail and reminders stay in your Google account until you delete
+them there.</li>
 </ul>
 <h2 id="changes-and-contact">Changes and contact</h2>
-<p>Material changes are noted here with a new date. Questions: email <a
-href="mailto:anz3ee@pm.me">anz3ee@pm.me</a></p>
+<p>Changes are posted here with a new date. Questions or deletion help:
+email anz3ee@pm.me</p>
 <p><a href="/">Back to Reinbox</a></p></body></html>
