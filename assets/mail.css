@@ -1,0 +1,17 @@
+/* Text pages look like an open email in the app. Fonts: Hanken Grotesk and Manrope, SIL OFL. */
+@font-face{font-family:"Hanken";src:url("HankenGrotesk.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Manrope";src:url("Manrope.ttf") format("truetype");font-weight:200 800;font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:1rem .75rem 3rem;background:#08060F;color:#E2E2E6;font:1rem/1.6 "Hanken",system-ui,sans-serif;overflow-wrap:break-word}
+a{color:#B3AAFF}
+.mail{max-width:42rem;margin:0 auto;padding:1.25rem 1.25rem 1.5rem;border-radius:28px;
+  background:linear-gradient(180deg,rgba(139,124,255,.14) 0,rgba(139,124,255,.11) 4.5rem,rgba(139,124,255,.065) 9rem,rgba(139,124,255,.025) 13.5rem,rgba(139,124,255,0) 18rem),#13131C}
+.from{display:flex;align-items:center;gap:.75rem;font-weight:700}
+.from img{width:36px;height:36px;border-radius:50%}
+.close{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#E2E2E6;font-size:1.5rem;line-height:1;text-decoration:none}
+h1,h2{font-family:"Manrope","Hanken",system-ui,sans-serif;font-weight:600}
+h1{margin:.5rem 0 .75rem;font-size:1.375rem;line-height:1.3}
+h2{margin:1.75rem 0 .5rem;font-size:1.125rem;line-height:1.35}
+ul{padding-left:1.25rem}
+code{background:#252433;padding:0 .25em;border-radius:4px;font-size:.9em}
