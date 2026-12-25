@@ -1,6 +1,6 @@
 /* Text pages look like an open email in the app. Fonts: Hanken Grotesk and Manrope, SIL OFL. */
-@font-face{font-family:"Hanken";src:url("HankenGrotesk.ttf") format("truetype");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Manrope";src:url("Manrope.ttf") format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Hanken";src:url("HankenGrotesk.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Manrope";src:url("Manrope.woff2") format("woff2");font-weight:200 800;font-display:swap}
 :root{color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;padding:1rem .75rem 3rem;background:#08060F;color:#E2E2E6;font:1rem/1.6 "Hanken",system-ui,sans-serif;overflow-wrap:break-word}
