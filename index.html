@@ -8,8 +8,9 @@
 <meta name="theme-color" content="#08060F">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <style>
-/* Colours follow the app's dark design tokens. Font: Hanken Grotesk, SIL OFL (assets/OFL-HankenGrotesk.txt). */
+/* Colours follow the app's dark design tokens. Fonts: Hanken Grotesk and Manrope, SIL OFL (licences in assets/). */
 @font-face{font-family:"Hanken";src:url("assets/HankenGrotesk.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Manrope";src:url("assets/Manrope.ttf") format("truetype");font-weight:200 800;font-display:swap}
 :root{color-scheme:dark;--page:#08060F;--text:#E2E2E6;--muted:#C3C6CF;--violet:#B3AAFF;--on-violet:#1D1560}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -25,6 +26,7 @@ h1 img{width:36px;height:36px}
 h1 span{color:var(--violet)}
 .soon{margin:0;font-size:clamp(3.6rem,17vw,5rem);line-height:.95;font-weight:300;text-transform:uppercase;letter-spacing:.02em;color:#fff}
 .sub{margin:1rem 0 0;color:var(--muted)}
+.what{max-width:22rem;margin:.4rem auto 0;color:var(--muted);font-size:.95rem;line-height:1.45}
 .links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem 1.25rem;margin-top:1.25rem}
 .button{display:inline-block;padding:.65rem 1.4rem;border-radius:99px;background:var(--violet);color:var(--on-violet);font-weight:700;text-decoration:none}
 .links a:not(.button){display:inline-block;padding:.65rem 0}
@@ -34,8 +36,8 @@ h1 span{color:var(--violet)}
 .shots img{position:absolute;height:auto;pointer-events:none;animation:float 8s ease-in-out infinite alternate}
 .near{z-index:2;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
 .far{z-index:1;filter:blur(3px);opacity:.7}
-.a{width:min(74vw,23rem);left:-5vw;bottom:calc(50% + 11.5rem);--tilt:-6deg}
-.b{width:min(76vw,23rem);right:-7vw;top:calc(50% + 11.5rem);--tilt:5deg}
+.a{width:min(74vw,23rem);left:-5vw;bottom:calc(50% + 12.75rem);--tilt:-6deg}
+.b{width:min(76vw,23rem);right:-7vw;top:calc(50% + 12.75rem);--tilt:5deg}
 .c{width:min(58vw,18rem);right:-8vw;bottom:calc(50% + 18rem);--tilt:7deg;animation-delay:-3s!important}
 .d{width:min(58vw,18rem);left:-8vw;top:calc(50% + 17rem);--tilt:-8deg;animation-delay:-5s!important}
 .e,.f{display:none}
@@ -56,8 +58,17 @@ h1 span{color:var(--violet)}
 }
 @media (prefers-reduced-motion:reduce){.shots img{animation:none;transform:rotate(var(--tilt))}html{scroll-behavior:auto}}
 
-.about{max-width:46rem;margin:0 auto;padding:3rem 1.25rem}
-.about h2{font-size:1.6rem;margin:0 0 .5rem}
+/* About looks like an open email in the app: card colour, soft violet glow at the top. */
+.about{padding:1rem .75rem 3rem;scroll-margin-top:0}
+.about[hidden]{display:none}
+.mail{max-width:42rem;margin:0 auto;padding:1.25rem 1.25rem 1.5rem;border-radius:28px;
+  background:linear-gradient(180deg,rgba(139,124,255,.14) 0,rgba(139,124,255,.11) 4.5rem,rgba(139,124,255,.065) 9rem,rgba(139,124,255,.025) 13.5rem,rgba(139,124,255,0) 18rem),#13131C}
+.from{display:flex;align-items:center;gap:.75rem;font-weight:700}
+.from img{width:36px;height:36px;border-radius:50%}
+.close{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--text);font:1.5rem/1 "Hanken",system-ui,sans-serif;cursor:pointer}
+.about h2{margin:.5rem 0 1rem;font:600 1.375rem/1.3 "Manrope","Hanken",system-ui,sans-serif}
+.about p,.about li{font-size:1rem}
+.about ul{padding-left:1.25rem}
 </style>
 </head>
 <body>
@@ -77,15 +88,18 @@ h1 span{color:var(--violet)}
     <h1><img src="assets/icon.svg" alt="" width="36" height="36"><div><span>re</span>Inbox</div></h1>
     <p class="soon">Coming soon</p>
     <p class="sub">Your inbox works like a to-do list.</p>
+    <p class="what">A free, open-source email client for Android and Linux, inspired by Inbox by Gmail.</p>
     <div class="links">
-      <a class="button" href="#about">About Reinbox</a>
+      <a class="button" id="open-about" href="#about" aria-controls="about">About Reinbox</a>
       <a href="/privacy/">Privacy Policy</a>
     </div>
   </div>
 </div>
 
-<div class="about" id="about">
-<h2>About Reinbox</h2>
+<section class="about" id="about" aria-labelledby="about-title">
+<div class="mail">
+<div class="from"><img src="assets/icon.svg" alt="" width="36" height="36">Reinbox<button class="close" id="close-about" type="button" aria-label="Close">&times;</button></div>
+<h2 id="about-title">About Reinbox</h2>
 <p>Reinbox is a free, open-source email client for Android and Linux, inspired by Inbox by Gmail. It groups mail into bundles, shows highlight cards for things like trips and parcels, and works offline.</p>
 <ul>
 <li>Everything runs on your device. There is no Reinbox server and no account system.</li>
@@ -104,6 +118,18 @@ h1 span{color:var(--violet)}
 <p>Support: email <a href="mailto:support@reinbox.dev">support@reinbox.dev</a></p>
 <p>Reinbox's use and transfer to any other app of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 </div>
+</section>
 </main>
+<script>
+/* About stays closed until its button is pressed. Without scripts it is simply shown. */
+(function(){
+  var about=document.getElementById('about'),open=document.getElementById('open-about'),close=document.getElementById('close-about');
+  function set(shown){about.hidden=!shown;open.setAttribute('aria-expanded',shown)}
+  open.addEventListener('click',function(e){e.preventDefault();set(true);about.scrollIntoView()});
+  close.addEventListener('click',function(){set(false);window.scrollTo(0,0);open.focus({preventScroll:true})});
+  set(location.hash==='#about');
+  if(!about.hidden)about.scrollIntoView();
+})();
+</script>
 </body>
 </html>
