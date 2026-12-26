@@ -51,6 +51,7 @@ h1 span{color:var(--violet)}
 .button:disabled{opacity:.6}
 .join [hidden],.join .trap{display:none}
 .note{margin:.5rem 0 0;color:var(--muted);font-size:.85rem}
+.note:empty{margin:0}
 
 /* Floating pieces of the app, cut from its screenshots. Every name and message in them is made up.
    .near is in focus, .far is soft. Phones: the pieces sit above and below the text. */
@@ -119,7 +120,7 @@ h1 span{color:var(--violet)}
         <button class="button" type="submit">Notify me</button>
       </div>
       <input class="trap" name="extra" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="note" role="status">Only used to send you the link.</p>
+      <p class="note" role="status"></p>
     </form>
     <div class="links">
       <a id="open-about" href="#about" aria-controls="about">About Reinbox</a>
